@@ -3,309 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mai Lalo 😂👀</title>
+  <title>لالو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg1: #1e0711;
-      --bg2: #4a0e24;
-      --burgundy: #6d1532;
-      --card: rgba(36, 8, 19, 0.72);
-      --border: rgba(255, 194, 214, 0.22);
-      --text: #fff7fa;
-      --muted: #f2ccd9;
-      --accent: #ff5c8a;
-      --accent2: #ffd166;
+      --burgundy-dark: #220610;
+      --burgundy-mid: #430c1e;
+      --rose-soft: #f6dce4;
+      --rose-muted: #d8a6b5;
+      --heart-red: #ff3b6b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
       min-height: 100vh;
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background: radial-gradient(circle at top, var(--burgundy), var(--bg2) 45%, var(--bg1) 90%);
+      overflow-x: hidden;
       display: grid;
       place-items: center;
-      padding: 24px;
-      overflow-x: hidden;
+      padding: 24px 14px;
+      font-family: "Amiri", Georgia, "Times New Roman", serif;
+      color: var(--rose-soft);
+      background:
+        radial-gradient(circle at 50% 22%, rgba(145, 25, 65, 0.34), transparent 56%),
+        linear-gradient(160deg, #150309 0%, var(--burgundy-dark) 52%, var(--burgundy-mid) 100%);
       position: relative;
     }
 
-    .strawberries {
+    /* خلفية الإيموجيات والقلوب المتحركة */
+    .bg-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
+      overflow: hidden;
     }
 
-    .strawberry {
+    .floating-item {
       position: absolute;
-      bottom: -40px;
-      font-size: 24px;
-      opacity: 0.35;
-      animation: floatUp linear infinite;
+      bottom: -12vh;
+      left: var(--x, 50%);
+      font-size: var(--size, 24px);
+      opacity: 0;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      animation: floatUp var(--dur, 13s) linear var(--delay, 0s) infinite;
     }
 
     @keyframes floatUp {
       0% {
-        transform: translateY(0) rotate(0deg) translateX(0);
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.92);
         opacity: 0;
       }
-      15% { opacity: 0.45; }
-      50% { transform: translateY(-55vh) rotate(18deg) translateX(14px); }
-      85% { opacity: 0.4; }
+      12% {
+        opacity: var(--alpha, 0.52);
+      }
+      50% {
+        transform: translateY(-55vh) translateX(var(--drift, 24px)) rotate(10deg) scale(1.05);
+      }
+      88% {
+        opacity: var(--alpha, 0.52);
+      }
       100% {
-        transform: translateY(-115vh) rotate(-18deg) translateX(-14px);
+        transform: translateY(-118vh) translateX(calc(var(--drift, 24px) * -0.6)) rotate(-10deg) scale(0.95);
         opacity: 0;
       }
     }
 
+    /* كارت القفل / الجواب */
     .card {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 720px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 32px 26px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent2);
-      border: 1px solid rgba(255, 209, 102, 0.38);
-      background: rgba(255, 209, 102, 0.12);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 800;
-    }
-
-    .subtitle {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 15.5px;
-    }
-
-    .lock-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .hint {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent2);
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    input {
-      flex: 1 1 200px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(20, 4, 10, 0.55);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 16px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-    }
-
-    button {
-      padding: 13px 22px;
-      border: 0;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #9b1d45);
-      color: #fff;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .error {
-      color: #ff9eb5;
-      font-size: 14px;
-      min-height: 20px;
-    }
-
-    .content {
-      display: none;
-      animation: fadeIn 0.45s ease;
-    }
-
-    .content.show {
-      display: block;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 22px 0 26px;
-    }
-
-    @media (max-width: 440px) {
-      .countdown {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .time-box {
-      background: rgba(20, 4, 10, 0.5);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 10px;
+      width: min(94vw, 620px);
+      padding: 36px 28px;
+      border-radius: 24px;
+      background: rgba(23, 4, 11, 0.78);
+      border: 1px solid rgba(255, 180, 205, 0.22);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(10px);
       text-align: center;
     }
 
-    .num {
-      font-size: clamp(24px, 4vw, 34px);
-      font-weight: 800;
-      color: var(--accent2);
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 59, 107, 0.15);
+      border: 1px solid rgba(255, 125, 158, 0.32);
+      font-size: 15px;
+      margin-bottom: 18px;
     }
 
-    .label {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
+    h1 {
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #fff2f6;
+      letter-spacing: 0.2px;
     }
 
-    .letter p {
-      line-height: 2;
-      font-size: 16.5px;
-      margin: 0 0 16px;
-      color: var(--text);
+    .subtitle {
+      font-size: 18px;
+      color: var(--rose-muted);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 180, 205, 0.28);
+      background: rgba(12, 2, 6, 0.75);
+      color: #fff2f6;
+      font-family: inherit;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+      direction: ltr;
+    }
+
+    .lock-input:focus {
+      border-color: var(--heart-red);
+      box-shadow: 0 0 0 3px rgba(255, 59, 107, 0.18);
+    }
+
+    .lock-btn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #b81d4c, #7a0f32);
+      color: #fff5f8;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .lock-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .error-msg {
+      min-height: 24px;
+      font-size: 16px;
+      color: #ff9bb5;
+    }
+
+    .letter-wrap {
+      display: none;
+      text-align: right;
+    }
+
+    .letter-wrap.open {
+      display: block;
+      animation: fadeIn 0.55s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message p {
+      font-size: clamp(19px, 2.8vw, 22px);
+      line-height: 2.05;
+      color: var(--rose-soft);
+      margin-bottom: 18px;
     }
 
     .signature {
       margin-top: 24px;
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      font-size: 20px;
+      color: #ff9bb5;
+      text-align: left;
     }
   </style>
 </head>
 <body>
-  <div class="strawberries" id="strawberries" aria-hidden="true"></div>
+  <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
 
   <main class="card">
-    <div class="badge">جواب خاص • Mai Lalo 🍓🕊️</div>
-    <h1>Mai Lalo 😂👀 🕊️</h1>
-    <p class="subtitle">جواب صغير معمول مخصوص علشانك، مش مجرد كلام عابر.</p>
+    <div class="badge">🍓 🧜‍♀️ ❤️</div>
 
-    <section id="lockScreen" class="lock-box">
-      <div class="hint">التلميح: السنة الجديدة اللي هندخلها سوا</div>
-      <div class="row">
-        <input id="passInput" type="password" inputmode="numeric" placeholder="اكتب كلمة السر..." aria-label="كلمة السر" />
-        <button id="unlockBtn" type="button">افتح الجواب</button>
-      </div>
-      <div id="errorMsg" class="error" aria-live="polite"></div>
+    <section id="lockScreen">
+      <h1>لالو</h1>
+      <p class="subtitle">اكتب التاريخ عشان تفتح الرسالة</p>
+      <form class="lock-form" id="lockForm">
+        <input
+          type="text"
+          id="passInput"
+          class="lock-input"
+          placeholder="9/6/2025"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="lock-btn">افتح</button>
+        <div class="error-msg" id="errorMsg" role="alert"></div>
+      </form>
     </section>
 
-    <section id="letterScreen" class="content">
-      <div class="countdown" aria-label="العد التنازلي لـ 2027">
-        <div class="time-box"><div id="days" class="num">00</div><div class="label">يوم</div></div>
-        <div class="time-box"><div id="hours" class="num">00</div><div class="label">ساعة</div></div>
-        <div class="time-box"><div id="minutes" class="num">00</div><div class="label">دقيقة</div></div>
-        <div class="time-box"><div id="seconds" class="num">00</div><div class="label">ثانية</div></div>
-      </div>
-
-      <div class="letter">
-        <p>في ناس بتعدّي في حياتنا عادي، وفي ناس وجودها لوحده بيغيّر شكل الأيام كلها. إنتِ من الناس اللي وجودها في حياة أي حد نعمة كبيرة بجد، نعمة بتحسس الواحد إن الدنيا لسه فيها خير وراحة.</p>
-        <p>أنا بحب تفاصيلك الصغيرة قبل الكبيرة، وبحب ضحكتك اللي بتهون أي تعب—ربنا يديم ضحكتك دايمًا ويبعد عنك أي حاجة تطفيها.</p>
-        <p>أكتر حاجة بقدّرها إنّي وأنا جنبك ببقى عايز أبقى أحسن؛ أحسن في تفكيري، في أفعالي، وفي نفسي. إنتِ مش بس شخص قريب، إنتِ دافع وحافز بيخليني على طول عايز أكون الأفضل.</p>
-        <p>مهما عدّت سنين، هفضل شايف إن وجودك فرق كبير، ويا رب السنة الجديدة تكون بداية حلوة ومليانة حاجات تفرحك.</p>
-      </div>
-
-      <div class="signature">بسومك 🍓🕊️</div>
+    <section class="letter-wrap" id="letterScreen">
+      <h1 style="text-align:center;">لالو</h1>
+      <section class="message">
+        <p>
+          مش كل اللي بيعدي في حياتنا بيسيب أثر، بس فيه ناس وجودها لوحده بيغيّر شكل الأيام كلها. إنتِ من الناس اللي وجودها في حياة أي حد نعمة كبيرة بجد؛ كل ما بشوف ضحكتك ببقى بنسى حتى كنت عايز أقول إيه من كتر ما بحب إن أنا أفضل باصص لك.
+        </p>
+        <p>
+          أنا بحب تفاصيلك الصغيرة قبل الكبيرة وبحب ضحكتك اللي بتهوّن أي تعب. ربنا يديم ضحكتك وتفضل منورة دايماً، ويبعد عنك أي حاجة بتضايقك. وأكتر حاجة بقدرها إني وأنا جنبك ببقى عايز أبقى أحسن؛ أحسن في تفكيري وفي أفعالي وفي نفسي. إنتِ مش بس شخص قريب، إنتِ دافع وحافز بيخليني على طول عايز أكون الأفضل.
+        </p>
+        <p>
+          مهما عدّت سنين هفضل شايف إن وجودك فرق كبير، ويا رب السنة الجديدة تكون بداية حلوة ومليانة حاجات تفرحك، ويا رب دايماً أكون فايق وأقدر أكون مريح ليكي. وكل ما بشوف الناس بحمد ربنا بجد إنك معايا، بتأكد كتير قوي إنك مش زي أي حد ومختلفة جداً، ومفيش حد زيك ولا حد قد حلاوتك، ودي حاجة بجد حاببها قوي فيكي وبحبك جداً.
+        </p>
+      </section>
+      <div class="signature">— باسم</div>
     </section>
   </main>
 
   <script>
-    const PASSCODE = "2027";
-    const lockScreen = document.getElementById("lockScreen");
-    const letterScreen = document.getElementById("letterScreen");
-    const passInput = document.getElementById("passInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const errorMsg = document.getElementById("errorMsg");
+    const layer = document.getElementById("bgLayer");
+    const items = ["🍓", "🧜‍♀️", "❤️", "🩷", "🍓", "🧜‍♀️"];
+    const count = 26;
 
-    function unlock() {
-      if (passInput.value.trim() === PASSCODE) {
-        lockScreen.style.display = "none";
-        letterScreen.classList.add("show");
-        errorMsg.textContent = "";
-      } else {
-        errorMsg.textContent = "كلمة السر مش مظبوطة.. جرّب تاني.";
-      }
-    }
-
-    unlockBtn.addEventListener("click", unlock);
-    passInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlock();
-    });
-
-    const target = new Date("2027-01-01T00:00:00+02:00").getTime();
-
-    function updateCountdown() {
-      const diff = Math.max(0, target - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff / 3600000) % 24);
-      const m = Math.floor((diff / 60000) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const strawberriesContainer = document.getElementById("strawberries");
-    const count = 18;
     for (let i = 0; i < count; i++) {
       const el = document.createElement("span");
-      el.className = "strawberry";
-      el.textContent = "🍓";
-      el.style.left = `${Math.random() * 100}%`;
-      el.style.fontSize = `${18 + Math.random() * 18}px`;
-      el.style.animationDuration = `${8 + Math.random() * 8}s`;
-      el.style.animationDelay = `${-Math.random() * 10}s`;
-      strawberriesContainer.appendChild(el);
+      el.className = "floating-item";
+      el.textContent = items[i % items.length];
+
+      const side = i % 2 === 0 ? Math.random() * 22 : 78 + Math.random() * 20;
+      const x = i % 7 === 0 ? 25 + Math.random() * 50 : side;
+
+      el.style.setProperty("--x", `${x}%`);
+      el.style.setProperty("--size", `${20 + Math.random() * 18}px`);
+      el.style.setProperty("--dur", `${11 + Math.random() * 10}s`);
+      el.style.setProperty("--delay", `${-Math.random() * 14}s`);
+      el.style.setProperty("--drift", `${(Math.random() - 0.5) * 70}px`);
+      el.style.setProperty("--alpha", `${0.32 + Math.random() * 0.32}`);
+
+      layer.appendChild(el);
     }
+
+    function normalizeDatePassword(value) {
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+      const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+      let cleaned = value.trim();
+
+      for (let i = 0; i < 10; i++) {
+        cleaned = cleaned.replaceAll(arabicDigits[i], String(i));
+        cleaned = cleaned.replaceAll(persianDigits[i], String(i));
+      }
+
+      const parts = cleaned.match(/\d+/g);
+      if (!parts || parts.length < 2) return false;
+
+      const day = String(Number(parts[0]));
+      const month = String(Number(parts[1]));
+      const year = parts[2] ? String(Number(parts[2])) : null;
+
+      if (day === "9" && month === "6") {
+        if (!year || year === "2025" || year === "25") {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    const lockForm = document.getElementById("lockForm");
+    const passInput = document.getElementById("passInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const lockScreen = document.getElementById("lockScreen");
+    const letterScreen = document.getElementById("letterScreen");
+
+    lockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (normalizeDatePassword(passInput.value)) {
+        lockScreen.style.display = "none";
+        letterScreen.classList.add("open");
+      } else {
+        errorMsg.textContent = "التاريخ مش مظبوط، جرب تاني.";
+      }
+    });
   </script>
 </body>
 </html>
