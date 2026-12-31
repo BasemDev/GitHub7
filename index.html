@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جواب ليك</title>
+  <style>
+    :root {
+      --burgundy-dark: #260711;
+      --burgundy-mid: #470d20;
+      --rose-soft: #f6dce4;
+      --heart-red: #ff3b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--rose-soft);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(138, 24, 62, 0.35), transparent 55%),
+        linear-gradient(160deg, #16040a 0%, var(--burgundy-dark) 52%, var(--burgundy-mid) 100%);
+      position: relative;
+    }
+
+    /* خلفية الإيموجيات والقلوب المتحركة */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -12vh;
+      left: var(--x, 50%);
+      font-size: var(--size, 24px);
+      opacity: 0;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      animation: floatUp var(--dur, 12s) linear var(--delay, 0s) infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--alpha, 0.55);
+      }
+      50% {
+        transform: translateY(-55vh) translateX(var(--drift, 24px)) rotate(10deg) scale(1.05);
+      }
+      88% {
+        opacity: var(--alpha, 0.55);
+      }
+      100% {
+        transform: translateY(-118vh) translateX(calc(var(--drift, 24px) * -0.6)) rotate(-10deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    /* كارت الجواب */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 560px);
+      padding: 36px 28px;
+      border-radius: 24px;
+      background: rgba(24, 5, 11, 0.72);
+      border: 1px solid rgba(255, 180, 205, 0.2);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 59, 107, 0.16);
+      border: 1px solid rgba(255, 125, 158, 0.35);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 30px);
+      margin-bottom: 16px;
+      color: #fff0f5;
+    }
+
+    .letter {
+      font-size: clamp(16px, 2.5vw, 19px);
+      line-height: 1.9;
+      color: var(--rose-soft);
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 24px;
+      font-size: 16px;
+      color: #ff9bb5;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="badge">🧜‍♀️ 🍓 ❤️</div>
+    <h1>حوريتي يا لالو</h1>
+    <p class="letter">
+اكتب هنا الجواب المباشر بتاعك...
+حوريتي، حورية البحر بتاعتي، يا لالو ❤️
+    </p>
+    <div class="signature">— باسم</div>
+  </main>
+
+  <script>
+    const layer = document.getElementById("bgLayer");
+    const items = ["🍓", "🧜‍♀️", "❤️", "🩷", "🍓", "🧜‍♀️"];
+    const count = 26;
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("span");
+      el.className = "floating-item";
+      el.textContent = items[i % items.length];
+
+      // توزيع على الجنبين بشكل أكبر عشان يسيب النص واضح
+      const side = i % 2 === 0 ? Math.random() * 24 : 76 + Math.random() * 22;
+      const x = i % 6 === 0 ? 25 + Math.random() * 50 : side;
+
+      el.style.setProperty("--x", `${x}%`);
+      el.style.setProperty("--size", `${20 + Math.random() * 18}px`);
+      el.style.setProperty("--dur", `${10 + Math.random() * 10}s`);
+      el.style.setProperty("--delay", `${-Math.random() * 14}s`);
+      el.style.setProperty("--drift", `${(Math.random() - 0.5) * 70}px`);
+      el.style.setProperty("--alpha", `${0.35 + Math.random() * 0.35}`);
+
+      layer.appendChild(el);
+    }
+  </script>
+</body>
+</html>
