@@ -3,181 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لالو</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>Mai Lalo 😂👀</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg1: #120918;
+      --bg2: #24102c;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #fff7fb;
+      --muted: #e5c6d6;
+      --accent: #ff7aa2;
+      --accent2: #ffd166;
     }
+
+    * { box-sizing: border-box; }
 
     body {
+      margin: 0;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px 16px;
-      background: radial-gradient(circle at top, #3b131e 0%, #1a090d 60%, #100508 100%);
-      font-family: "Tajawal", sans-serif;
-      color: #f7e6ea;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    .floating-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .emoji {
-      position: absolute;
-      bottom: -40px;
-      font-size: 20px;
-      opacity: 0.7;
-      animation: floatUp linear infinite;
-      user-select: none;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.75;
-      }
-      85% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(-110vh) rotate(25deg);
-        opacity: 0;
-      }
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
     }
 
     .card {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      max-width: 640px;
-      background: rgba(34, 11, 17, 0.85);
-      border: 1px solid rgba(255, 130, 160, 0.22);
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 36px 28px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(180, 40, 75, 0.12);
-      backdrop-filter: blur(8px);
+      padding: 32px 26px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .top-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--accent2);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: rgba(255, 209, 102, 0.1);
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 105, 140, 0.12);
-      border: 1px solid rgba(255, 130, 160, 0.25);
-      font-size: 18px;
-      margin: 0 auto 18px;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 2.2rem;
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 42px);
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .lock-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: var(--accent2);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1 1 200px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #ff4d79);
+      color: #fff;
+      font-size: 15px;
       font-weight: 700;
-      color: #ffe3ea;
-      letter-spacing: 0.5px;
+      cursor: pointer;
     }
 
-    .message {
-      font-size: 1.12rem;
-      line-height: 2;
-      color: #f3d7de;
-      font-weight: 400;
+    .error {
+      color: #ff9eb5;
+      font-size: 14px;
+      min-height: 20px;
     }
 
-    .message p {
-      margin-bottom: 18px;
+    .content {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .content.show {
+      display: block;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .num {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      color: var(--accent2);
+    }
+
+    .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .letter p {
+      line-height: 1.95;
+      font-size: 16.5px;
+      margin: 0 0 16px;
+      color: var(--text);
     }
 
     .signature {
-      margin-top: 26px;
-      text-align: left;
-      font-size: 1.15rem;
+      margin-top: 24px;
+      font-size: 18px;
       font-weight: 700;
-      color: #ff9cb4;
+      color: var(--accent);
     }
 
-    @media (max-width: 480px) {
-      .card {
-        padding: 28px 20px;
-      }
-      h1 {
-        font-size: 1.85rem;
-      }
-      .message {
-        font-size: 1.02rem;
-        line-height: 1.9;
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <div class="floating-bg" id="floatingBg"></div>
-
   <main class="card">
-    <div class="header">
-      <div class="top-pill">🍓 🧜‍♀️ ❤️ 🩷</div>
-      <h1>لالو</h1>
-    </div>
+    <div class="badge"> To • ماي لالو</div>
+    <h1> ماي لالو😂👀</h1>
+    <p class="subtitle">جواب صغير معمول مخصوص علشانك، مش مجرد كلام عابر.</p>
 
-    <div class="message">
-      <p>يا لالو،</p>
+    <section id="lockScreen" class="lock-box">
+      <div class="hint">التلميح: السنة الجديدة اللي هندخلها سوا</div>
+      <div class="row">
+        <input id="passInput" type="password" inputmode="numeric" placeholder="اكتب كلمة السر..." aria-label="كلمة السر" />
+        <button id="unlockBtn" type="button">افتح الجواب</button>
+      </div>
+      <div id="errorMsg" class="error"></div>
+    </section>
 
-      <p>
-        مهما قلت بالكلام ومهما وضحت أنا بحبك قد إيه، الكلام عمره ما هيبين اللي جوه قلبي ليكي.
-      </p>
+    <section id="letterScreen" class="content">
+      <div class="countdown" aria-label="العد التنازلي لـ 2027">
+        <div class="time-box"><div id="days" class="num">00</div><div class="label">يوم</div></div>
+        <div class="time-box"><div id="hours" class="num">00</div><div class="label">ساعة</div></div>
+        <div class="time-box"><div id="minutes" class="num">00</div><div class="label">دقيقة</div></div>
+        <div class="time-box"><div id="seconds" class="num">00</div><div class="label">ثانية</div></div>
+      </div>
 
-      <p>
-        كل سنة وإنتي طيبة. أكيد السنة دي كان فيها تعب محدش شافه، ربنا يبعد عنك التعب خالص ويعدي فترة الامتحانات دي على خير، وتيجي الإجازة تحققي كل اللي بتتمنيه في السنة الجديدة دي، وتكون سنة مليانة راحة وراحة بال ليكي وتكوني دايماً مرتاحة.
-      </p>
+      <div class="letter">
+        <p>
+       مهما شوفت من الناس و شوفت ناس كتير بجد بتأكد قد ايه انك مفيش منك ولا في فحلاوتك بجد في كل حاجة حتى تفاصيلك بجد ابص حوليا اقول الحمدلله عليكي بجد اكتر و اكتر بجد إنتِ من الناس اللي وجودها في حياة أي حد نعمة كبيرة بجد نعمة وببقى عايز ديما اني ابقى نسخة احسن و افضل من نفسي و ابقى افضل بجد بتشجع بيكي في كل حاجة 
+        </p>
+        <p>
+          بحب تفاصيلك الصغيرة قبل الكبيرة وبحب ضحكتك اللي بتهون أي تعب او زعل—ربنا يديم ضحكتك دايمًا ويبعد عنك أي حاجة تضايقك
+        </p>
+        <p>
+          أكتر حاجة بقدّرها إنّي وأنا جنبك ببقى عايز أبقى أحسن أحسن في تفكيري في أفعالي وفي نفسي إنتِ مش بس شخص قريب إنتِ دافع وحافز بيخليني على طول عايز أكون الأفض و بجد بحبك اوي اوي بجد و بس اني اشوفك دي بنسى اي حاجة مهما كانت بجد ربنا يديمك ليا و على طول تبقي مبسوطة و ضحكتك منورة ديما
+        </p>
+        <p>
+          ويا رب السنة الجديدة تكون بداية حلوة ومليانة حاجات تفرحك
+        </p>
+      </div>
 
-      <p>
-        دي حاجة بالنسبة لي أصلاً أنا بتمناها ليكي وبسعى ليها، إنك دايماً تكوني مرتاحة وما تفكريش، وإنك تبقي على طول بخير، لأن أنا على طول هبقى بخير لما تكوني إنتي بخير.
-      </p>
-
-      <p>
-        كل سنة جديدة وهيفضل قلبي بيحبك أكتر وأكتر، وحبي ليكي بيزيد أكتر وأكتر.
-      </p>
-    </div>
-
-    <div class="signature">— بسومي</div>
+      <div class="signature">بسومك</div>
+    </section>
   </main>
 
   <script>
-    const bg = document.getElementById("floatingBg");
-    const icons = ["🍓", "🧜‍♀️", "❤️", "🩷"];
+    const PASSCODE = "2027";
+    const lockScreen = document.getElementById("lockScreen");
+    const letterScreen = document.getElementById("letterScreen");
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
 
-    for (let i = 0; i < 24; i++) {
-      const span = document.createElement("span");
-      span.className = "emoji";
-      span.textContent = icons[i % icons.length];
-      span.style.left = Math.random() * 100 + "vw";
-      span.style.fontSize = (16 + Math.random() * 14) + "px";
-      span.style.animationDuration = (10 + Math.random() * 12) + "s";
-      span.style.animationDelay = (-Math.random() * 18) + "s";
-      bg.appendChild(span);
+    function unlock() {
+      if (passInput.value.trim() === PASSCODE) {
+        lockScreen.style.display = "none";
+        letterScreen.classList.add("show");
+        errorMsg.textContent = "";
+      } else {
+        errorMsg.textContent = "كلمة السر مش مظبوطة.. جرّب تاني.";
+      }
     }
+
+    unlockBtn.addEventListener("click", unlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    const target = new Date("2027-01-01T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
-</html>
 </html>
